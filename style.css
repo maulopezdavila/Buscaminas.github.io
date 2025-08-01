@@ -1,0 +1,297 @@
+/* Buscaminas */
+
+
+/* Maudiel López Dávila */
+
+
+/* Estilos generales del juego */
+:root { /* Define variables CSS globales para facilitar cambios de estilo */
+    --cell-size: 40px; /* Tamaño de cada celda del tablero */
+    --board-size: calc(var(--cell-size) * 8); /* Tamaño total del tablero calculado a partir del tamaño de celda */
+    --primary-color: #2c3e50; /* Color primario usado en el juego */
+    --secondary-color: #34495e; /* Color secundario para detalles */
+    --accent-color: #3498db; /* Color de acento para elementos destacados */
+}
+
+body { /* Estilos generales para el elemento body */
+    margin: 0; /* Elimina el margen por defecto */
+    min-height: 100vh; /* Asegura que el body ocupe al menos el alto total de la ventana */
+    display: flex; /* Utiliza flexbox para centrar el contenido */
+    justify-content: center; /* Centra horizontalmente */
+    align-items: center; /* Centra verticalmente */
+    font-family: 'Arial', sans-serif; /* Define la fuente principal */
+    background: linear-gradient(135deg, #1a2a3a 0%, #2c3e50 100%); /* Fondo con un gradiente lineal */
+    color: white; /* Color de texto blanco */
+    user-select: none; /* Prevenir selección de texto en la página */
+}
+
+/* Contenedor principal */
+.container { /* Estilos para el contenedor principal del juego */
+    text-align: center; /* Centra el contenido horizontalmente */
+    padding: 20px; /* Espacio interno alrededor del contenido */
+    background: rgba(255, 255, 255, 0.1); /* Fondo semi-transparente */
+    border-radius: 15px; /* Bordes redondeados */
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); /* Sombra para dar efecto de profundidad */
+    position: relative; /* Posición relativa para posicionamiento interno */
+    backdrop-filter: blur(8px); /* Aplica efecto de desenfoque al fondo */
+}
+
+h1 { /* Estilos para el encabezado principal */
+    margin: 0 0 20px; /* Margen inferior para separar el título del contenido siguiente */
+    color: #3498db; /* Color del texto del título */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); /* Sombra en el texto para efecto de relieve */
+}
+
+/* Panel de control */
+.controls { /* Estilos para el panel que contiene los controles del juego */
+    margin-bottom: 20px; /* Espacio inferior para separar controles del tablero */
+}
+
+.info { /* Estilos para el contenedor de información (minas, temporizador, racha) */
+    display: flex; /* Usa flexbox para distribuir elementos horizontalmente */
+    justify-content: space-around; /* Espacia los elementos de manera uniforme */
+    margin-bottom: 10px; /* Espacio inferior para separación */
+    font-size: 1.2em; /* Tamaño de fuente aumentado */
+}
+
+.info span { /* Estilos para cada span dentro del contenedor de información */
+    padding: 5px 10px; /* Espaciado interno */
+    background: rgba(255, 255, 255, 0.1); /* Fondo semi-transparente */
+    border-radius: 5px; /* Bordes redondeados */
+    transition: transform 0.2s; /* Transición suave para el efecto hover */
+}
+
+.info span:hover { /* Estilos al pasar el cursor sobre los spans */
+    transform: scale(1.05); /* Aumenta ligeramente el tamaño para resaltar */
+}
+
+.difficulty { /* Estilos para el contenedor de la selección de dificultad */
+    margin-bottom: 10px; /* Espacio inferior para separar del siguiente elemento */
+}
+
+#difficulty-select { /* Estilos para el menú desplegable de dificultad */
+    padding: 8px; /* Espacio interno */
+    font-size: 1em; /* Tamaño de fuente */
+    background-color: var(--primary-color); /* Color de fondo usando la variable primaria */
+    color: white; /* Color del texto en blanco */
+    border: 1px solid var(--accent-color); /* Borde con el color de acento */
+    border-radius: 5px; /* Bordes redondeados */
+    cursor: pointer; /* Cambia el cursor a pointer para indicar que es interactivo */
+    transition: all 0.3s ease; /* Transición suave para todos los cambios */
+}
+
+#difficulty-select:hover { /* Estilos al pasar el cursor sobre el menú de dificultad */
+    background-color: var(--accent-color); /* Cambia el color de fondo a acento */
+}
+
+#new-game { /* Estilos para el botón de "Nuevo Juego" */
+    padding: 10px 20px; /* Espaciado interno */
+    font-size: 1em; /* Tamaño de fuente */
+    background-color: var(--accent-color); /* Color de fondo usando la variable de acento */
+    color: white; /* Color del texto en blanco */
+    border: none; /* Sin borde */
+    border-radius: 5px; /* Bordes redondeados */
+    cursor: pointer; /* Cursor pointer al pasar el ratón */
+    transition: all 0.3s ease; /* Transición suave para cambios visuales */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); /* Sombra para efecto de profundidad */
+}
+
+#new-game:hover { /* Efecto hover para el botón de "Nuevo Juego" */
+    background-color: #2980b9; /* Cambia el color de fondo */
+    transform: translateY(-2px); /* Desplaza el botón ligeramente hacia arriba */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Incrementa la sombra al pasar el ratón */
+}
+
+#new-game:active { /* Estilos para cuando el botón está siendo presionado */
+    transform: translateY(0); /* Vuelve a la posición original */
+}
+
+/* Tablero de juego */
+#board { /* Estilos para el contenedor del tablero de juego */
+    display: grid; /* Usa CSS grid para organizar celdas */
+    gap: 2px; /* Espacio entre celdas del tablero */
+    background-color: var(--secondary-color); /* Color de fondo del tablero */
+    padding: 10px; /* Espaciado interno */
+    border-radius: 10px; /* Bordes redondeados */
+    margin: 0 auto; /* Centra el tablero horizontalmente */
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3); /* Sombra interior para efecto de profundidad */
+}
+
+/* Celdas del tablero */
+.cell { /* Estilos para cada celda del tablero */
+    width: var(--cell-size); /* Ancho basado en la variable de celda */
+    height: var(--cell-size); /* Alto basado en la variable de celda */
+    background-color: var(--primary-color); /* Color de fondo de la celda */
+    border: none; /* Sin borde por defecto */
+    border-radius: 4px; /* Bordes ligeramente redondeados */
+    display: flex; /* Usa flexbox para centrar contenido */
+    justify-content: center; /* Centra horizontalmente el contenido */
+    align-items: center; /* Centra verticalmente el contenido */
+    font-size: 1.2em; /* Tamaño de fuente aumentado */
+    font-weight: bold; /* Texto en negrita */
+    cursor: pointer; /* Cursor pointer para indicar interactividad */
+    transition: all 0.2s ease; /* Transición suave para cambios en la celda */
+    box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.1); /* Sombra interna para efecto de relieve */
+}
+
+.cell:hover { /* Estilo al pasar el cursor por encima de la celda */
+    background-color: #3c536b; /* Cambia el color de fondo */
+    transform: scale(0.95); /* Reduce ligeramente la escala para efecto visual */
+}
+
+/* Estilos para celdas reveladas */
+.cell.revealed { /* Estilos aplicados cuando una celda se encuentra revelada */
+    background-color: #465c74; /* Cambia el color de fondo para celdas reveladas */
+    transform: none; /* Sin transformación adicional */
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2); /* Sombra interior para efecto de profundidad */
+}
+
+/* Colores para los números */
+.cell[data-number="1"] { color: #3498db; } /* Color para celdas con el número 1 */
+.cell[data-number="2"] { color: #2ecc71; } /* Color para celdas con el número 2 */
+.cell[data-number="3"] { color: #e74c3c; } /* Color para celdas con el número 3 */
+.cell[data-number="4"] { color: #9b59b6; } /* Color para celdas con el número 4 */
+.cell[data-number="5"] { color: #f1c40f; } /* Color para celdas con el número 5 */
+.cell[data-number="6"] { color: #1abc9c; } /* Color para celdas con el número 6 */
+.cell[data-number="7"] { color: #e67e22; } /* Color para celdas con el número 7 */
+.cell[data-number="8"] { color: #95a5a6; } /* Color para celdas con el número 8 */
+
+/* Estilo para las banderas */
+.cell.flagged::before { /* Pseudoelemento para mostrar la bandera en celdas marcadas */
+    content: "🚩"; /* Muestra el emoji de bandera */
+    animation: popIn 0.2s ease-out; /* Aplica animación de aparición */
+}
+
+/* Estilo para las minas */
+.cell.mine { /* Estilos para las celdas que contienen una mina */
+    background-color: #c0392b; /* Color de fondo para indicar mina */
+    animation: explode 0.5s ease-out; /* Aplica animación de explosión */
+}
+
+.cell.mine::before { /* Pseudoelemento para mostrar el icono de mina */
+    content: "💣"; /* Muestra el emoji de bomba */
+}
+
+/* Modal */
+.modal { /* Estilos para el modal de mensajes */
+    display: none; /* Oculta el modal por defecto */
+    position: fixed; /* Posiciona el modal de forma fija en la pantalla */
+    top: 0; /* Posición superior 0 */
+    left: 0; /* Posición izquierda 0 */
+    width: 100%; /* Ancho completo de la ventana */
+    height: 100%; /* Alto completo de la ventana */
+    background-color: rgba(0, 0, 0, 0.7); /* Fondo semitransparente oscuro */
+    z-index: 1000; /* Asegura que el modal esté por encima de otros elementos */
+    justify-content: center; /* Centra horizontalmente el contenido del modal */
+    align-items: center; /* Centra verticalmente el contenido del modal */
+    backdrop-filter: blur(4px); /* Aplica un desenfoque al fondo cuando se muestra el modal */
+    animation: fadeIn 0.3s ease-out; /* Aplica animación de aparición al modal */
+}
+
+.modal.show { /* Clase que muestra el modal */
+    display: flex; /* Cambia el display para mostrar el modal como flex */
+}
+
+.modal-content { /* Estilos para el contenido interno del modal */
+    background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%); /* Fondo degradado para el contenido */
+    padding: 30px; /* Espaciado interno */
+    border-radius: 15px; /* Bordes redondeados */
+    text-align: center; /* Texto centrado */
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5); /* Sombra para dar efecto de profundidad */
+    max-width: 400px; /* Ancho máximo */
+    width: 90%; /* Ancho relativo al contenedor */
+    transform: scale(0.9); /* Escala inicial reducida, usada para animación */
+    animation: scaleIn 0.3s ease-out forwards; /* Animación para escalar el contenido al mostrarse */
+}
+
+.modal-content h2 { /* Estilos para el encabezado dentro del modal */
+    margin: 0 0 20px; /* Margen inferior para separar del resto */
+    color: #fff; /* Color del texto en blanco */
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); /* Sombra en el texto */
+}
+
+.modal-content p { /* Estilos para el párrafo dentro del modal */
+    margin: 0 0 20px; /* Margen inferior para separar elementos */
+    font-size: 1.2em; /* Tamaño de fuente aumentado */
+    line-height: 1.5; /* Altura de línea para mejorar la legibilidad */
+}
+
+#modal-button { /* Estilos para el botón dentro del modal */
+    padding: 10px 20px; /* Espaciado interno */
+    font-size: 1em; /* Tamaño de fuente */
+    background-color: #2ecc71; /* Color de fondo verde */
+    color: white; /* Texto en blanco */
+    border: none; /* Sin borde */
+    border-radius: 5px; /* Bordes redondeados */
+    cursor: pointer; /* Cursor pointer para indicar interactividad */
+    transition: all 0.3s ease; /* Transición suave para cambios visuales */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); /* Sombra para efecto de profundidad */
+}
+
+#modal-button:hover { /* Efecto hover para el botón dentro del modal */
+    background-color: #27ae60; /* Cambio de color de fondo */
+    transform: translateY(-2px); /* Desplazamiento hacia arriba */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Aumenta la sombra */
+}
+
+#modal-button:active { /* Estilo para cuando el botón del modal está presionado */
+    transform: translateY(0); /* Regresa a la posición original */
+}
+
+/* Animaciones */
+@keyframes popIn { /* Define la animación "popIn" para las banderas */
+    0% { transform: scale(0); } /* Inicia con escala 0 (invisible) */
+    50% { transform: scale(1.2); } /* Aumenta momentáneamente a 1.2x de tamaño */
+    100% { transform: scale(1); } /* Finalmente se ajusta a escala normal */
+}
+
+@keyframes explode { /* Define la animación "explode" para las minas */
+    0% { transform: scale(1); } /* Inicia con escala normal */
+    50% { transform: scale(1.2); background-color: #e74c3c; } /* Aumenta de tamaño y cambia color */
+    100% { transform: scale(1); background-color: #c0392b; } /* Regresa a tamaño normal y color final */
+}
+
+@keyframes fadeIn { /* Animación para desvanecer elementos al mostrarse */
+    from { opacity: 0; } /* Empieza completamente transparente */
+    to { opacity: 1; } /* Finaliza completamente opaco */
+}
+
+@keyframes scaleIn { /* Animación para escalar elementos al mostrarse */
+    from { transform: scale(0.9); opacity: 0; } /* Inicia reducido y transparente */
+    to { transform: scale(1); opacity: 1; } /* Finaliza a tamaño completo y opaco */
+}
+
+/* Ajustes responsivos */
+@media (max-width: 768px) { /* Media query para pantallas con ancho máximo de 768px */
+    :root { /* Redefine variables globales para pantallas medianas */
+        --cell-size: 35px; /* Reduce el tamaño de las celdas */
+    }
+    
+    .container { /* Estilos para el contenedor en pantallas medianas */
+        padding: 10px; /* Reduce el padding */
+        margin: 10px; /* Agrega margen */
+    }
+
+    .info { /* Ajusta la información */
+        font-size: 1em; /* Reduce tamaño de la fuente */
+    }
+}
+
+@media (max-width: 480px) { /* Media query para pantallas con ancho máximo de 480px */
+    :root { /* Redefine variables globales para pantallas pequeñas */
+        --cell-size: 30px; /* Reduce aún más el tamaño de las celdas */
+    }
+
+    h1 { /* Estilos para el encabezado en pantallas pequeñas */
+        font-size: 1.5em; /* Reduce el tamaño de fuente */
+    }
+
+    .info { /* Ajusta la presentación de la información */
+        flex-direction: column; /* Cambia a columna en lugar de fila */
+        gap: 5px; /* Espacio entre elementos */
+    }
+
+    #difficulty-select { /* Ajusta el menú de dificultad */
+        width: 100%; /* Hace que ocupe el ancho completo */
+    }
+}

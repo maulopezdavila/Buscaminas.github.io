@@ -1,0 +1,51 @@
+<!-- BUSCAMINAS -->
+
+
+<!-- Maudiel López Dávila -->
+
+
+<!DOCTYPE html> <!-- Declara el documento como HTML5 -->
+<html lang="es"> <!-- Elemento raíz del HTML, con el idioma configurado a "español" -->
+<head> <!-- Inicio de la sección head donde se definen metadatos e importaciones -->
+    <meta charset="UTF-8"> <!-- Define la codificación de caracteres como UTF-8 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Configura el viewport para dispositivos móviles, asegurando que la página se visualice correctamente -->
+    <title>Buscaminas</title> <!-- Título de la pestaña del navegador -->
+    <link rel="stylesheet" href="style.css"> <!-- Vincula el archivo de estilos CSS -->
+</head>
+<body> <!-- Inicio del cuerpo del documento, donde se muestra el contenido visible -->
+    <!-- Contenedor principal del juego -->
+    <div class="container"> <!-- Div contenedor principal con clase "container" -->
+        <h1>Buscaminas</h1> <!-- Encabezado principal que muestra el nombre del juego -->
+        
+        <!-- Panel de control del juego -->
+        <div class="controls"> <!-- Div para agrupar los controles del juego -->
+            <div class="info"> <!-- Div para mostrar información como minas, temporizador y racha -->
+                <span id="mine-count">💣 10</span> <!-- Elemento span que muestra la cantidad de minas -->
+                <span id="timer">⏱️ 0</span> <!-- Elemento span que muestra el tiempo transcurrido -->
+                <span id="streak">🔥 0</span> <!-- Elemento span que muestra la racha de victorias -->
+            </div>
+            <div class="difficulty"> <!-- Div para seleccionar la dificultad del juego -->
+                <select id="difficulty-select"> <!-- Menú desplegable para escoger la dificultad -->
+                    <option value="easy">Fácil (8x8, 10 minas)</option> <!-- Opción para dificultad fácil -->
+                    <option value="medium">Medio (12x12, 30 minas)</option> <!-- Opción para dificultad media -->
+                    <option value="hard">Difícil (16x16, 60 minas)</option> <!-- Opción para dificultad difícil -->
+                </select>
+            </div>
+            <button id="new-game">Nuevo Juego</button> <!-- Botón para iniciar un nuevo juego -->
+        </div>
+
+        <!-- Tablero del juego -->
+        <div id="board"></div> <!-- Div que contendrá el tablero de juego, generado dinámicamente por JavaScript -->
+
+        <!-- Modal para mensajes -->
+        <div id="message-modal" class="modal"> <!-- Div modal para mostrar mensajes de juego (ganar, perder, etc.) -->
+            <div class="modal-content"> <!-- Contenedor interno del modal -->
+                <h2 id="modal-title"></h2> <!-- Título del modal, se actualizará con mensajes dinámicos -->
+                <p id="modal-message"></p> <!-- Mensaje del modal, se actualizará dinámicamente -->
+                <button id="modal-button">Cerrar</button> <!-- Botón dentro del modal para reiniciar el juego -->
+            </div>
+        </div>
+    </div>
+    <script src="main.js"></script> <!-- Importa el archivo JavaScript principal que gestiona la lógica del juego -->
+</body>
+</html>
